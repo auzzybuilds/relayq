@@ -1,0 +1,22 @@
+{
+  "label": "workers=16",
+  "queue": "bench-1797624146417413225",
+  "jobs_requested": 3000,
+  "jobs_enqueued": 3000,
+  "enqueue_errors": 0,
+  "enqueue_seconds": 0.992,
+  "enqueue_per_sec": 3025.4,
+  "completed": 3000,
+  "dead": 0,
+  "failed": 0,
+  "drain_seconds": 2.17,
+  "throughput_per_sec": 1382.2,
+  "pickup_p50_ms": 1601.67,
+  "pickup_p95_ms": 2176.74,
+  "pickup_p99_ms": 2210.87,
+  "processing_p50_ms": 4.85,
+  "loadgen_peak_rss_mb": 17.1,
+  "workers_peak_rss_mb": 232.8,
+  "workers_pid_count": 16,
+  "workers_concurrency": 16
+}
