@@ -1,0 +1,26 @@
+# Go
+/bin/
+*.out
+coverage.out
+coverage.html
+
+# Node
+web/node_modules/
+web/dist/
+web/test-results/
+web/playwright-report/
+web/blob-report/
+web/.vite/
+
+# Benchmark + logs
+bench-results/worker.log
+bench-results/.*
+*.log
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# local run files
+.run/

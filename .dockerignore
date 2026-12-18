@@ -1,0 +1,12 @@
+.git
+.github
+bin
+bench-results
+docs
+*.log
+*.out
+coverage.out
+web/node_modules
+web/dist
+web/test-results
+web/playwright-report
