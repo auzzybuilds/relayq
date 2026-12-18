@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    name: Go · vet, race tests, build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: relayq
+          POSTGRES_PASSWORD: relayq
+          POSTGRES_DB: relayq_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relayq -d relayq_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RELAYQ_TEST_DATABASE_URL: postgres://relayq:relayq@127.0.0.1:5432/relayq_test?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Check formatting (gofmt)
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "$unformatted"; exit 1; fi
+      - name: go vet
+        run: go vet ./...
+      - name: go test (race detector + coverage, real Postgres)
+        run: go test -race -count=1 -coverprofile=coverage.out ./...
+      - name: Coverage summary
+        run: go tool cover -func=coverage.out | tail -1
+      - name: go build
+        run: go build ./...
+      - name: Upload Go coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: go-coverage
+          path: coverage.out
+
+  web:
+    name: Web · typecheck, tests, build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Vitest unit tests (React Testing Library)
+        run: npm test
+      - name: Production build
+        run: npm run build
+
+  e2e:
+    name: E2E · Playwright against Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start Postgres, API, worker and web
+        run: docker compose up -d --build
+      - name: Wait for API readiness and web
+        run: |
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:8080/readyz >/dev/null && curl -fsS http://127.0.0.1:3000/ >/dev/null; then
+              echo "stack is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "stack did not become ready"
+          docker compose ps
+          docker compose logs --no-color
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install web dependencies and Playwright Chromium
+        working-directory: web
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright install --with-deps chromium
+      - name: Playwright end-to-end test
+        working-directory: web
+        env:
+          RELAYQ_WEB_URL: http://127.0.0.1:3000
+        run: npx playwright test
+      - name: Dump compose logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop the stack
+        if: always()
+        run: docker compose down -v
+
+  benchmark-smoke:
+    name: Benchmark smoke · loadgen vs Postgres
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: relayq
+          POSTGRES_PASSWORD: relayq
+          POSTGRES_DB: relayq
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U relayq -d relayq"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      RELAYQ_DATABASE_URL: postgres://relayq:relayq@127.0.0.1:5432/relayq?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Build binaries
+        run: |
+          mkdir -p bin
+          go build -o bin/relayq-api ./cmd/relayq
+          go build -o bin/relayq-worker ./cmd/worker
+          go build -o bin/relayq-loadgen ./cmd/loadgen
+      - name: Start API and worker
+        run: |
+          RELAYQ_LOG_LEVEL=warn ./bin/relayq-api > api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8080/readyz >/dev/null && break
+            sleep 1
+          done
+          RELAYQ_LOG_LEVEL=error RELAYQ_WORKER_CONCURRENCY=4 RELAYQ_POLL_INTERVAL=25ms ./bin/relayq-worker > worker.log 2>&1 &
+          echo $! > worker.pid
+          sleep 1
+      - name: Run loadgen smoke benchmark (500 jobs, 4 worker slots)
+        run: |
+          ./bin/relayq-loadgen -api http://127.0.0.1:8080 -jobs 500 \
+            -enqueue-concurrency 16 -worker-slots 4 \
+            -rss-pids "$(cat worker.pid)" -label "ci-smoke-4-slots" | tee benchmark-smoke.txt
+      - name: Upload benchmark smoke result
+        uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-smoke
+          path: benchmark-smoke.txt
