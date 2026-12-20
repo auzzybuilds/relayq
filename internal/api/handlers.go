@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/store"
+	"github.com/verkstaddev/relayq/internal/store"
 	"github.com/google/uuid"
 )
 

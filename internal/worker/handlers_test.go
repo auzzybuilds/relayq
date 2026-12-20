@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/store"
+	"github.com/verkstaddev/relayq/internal/store"
 )
 
 func TestDefaultHandlers(t *testing.T) {

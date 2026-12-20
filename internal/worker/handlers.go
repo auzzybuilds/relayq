@@ -7,7 +7,7 @@ import (
 	"sort"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/store"
+	"github.com/verkstaddev/relayq/internal/store"
 )
 
 // Handler executes one job. A nil error means success and result is stored on

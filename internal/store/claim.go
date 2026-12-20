@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/retry"
+	"github.com/verkstaddev/relayq/internal/retry"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 )

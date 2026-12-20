@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/migrate"
-	"github.com/auzzybuilds/relayq/internal/testdb"
+	"github.com/verkstaddev/relayq/internal/migrate"
+	"github.com/verkstaddev/relayq/internal/testdb"
 	"github.com/google/uuid"
 )
 

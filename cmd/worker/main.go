@@ -8,11 +8,11 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/auzzybuilds/relayq/internal/config"
-	"github.com/auzzybuilds/relayq/internal/logging"
-	"github.com/auzzybuilds/relayq/internal/metrics"
-	"github.com/auzzybuilds/relayq/internal/store"
-	"github.com/auzzybuilds/relayq/internal/worker"
+	"github.com/verkstaddev/relayq/internal/config"
+	"github.com/verkstaddev/relayq/internal/logging"
+	"github.com/verkstaddev/relayq/internal/metrics"
+	"github.com/verkstaddev/relayq/internal/store"
+	"github.com/verkstaddev/relayq/internal/worker"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 

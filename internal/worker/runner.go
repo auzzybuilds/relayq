@@ -10,9 +10,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/metrics"
-	"github.com/auzzybuilds/relayq/internal/retry"
-	"github.com/auzzybuilds/relayq/internal/store"
+	"github.com/verkstaddev/relayq/internal/metrics"
+	"github.com/verkstaddev/relayq/internal/retry"
+	"github.com/verkstaddev/relayq/internal/store"
 	"github.com/google/uuid"
 )
 

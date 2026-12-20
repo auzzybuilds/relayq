@@ -1,4 +1,4 @@
-module github.com/auzzybuilds/relayq
+module github.com/verkstaddev/relayq
 
 go 1.24
 

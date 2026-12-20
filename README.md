@@ -1,6 +1,6 @@
 # relayq
 
-[![CI](https://github.com/auzzybuilds/relayq/actions/workflows/ci.yml/badge.svg)](https://github.com/auzzybuilds/relayq/actions/workflows/ci.yml)
+[![CI](https://github.com/verkstaddev/relayq/actions/workflows/ci.yml/badge.svg)](https://github.com/verkstaddev/relayq/actions/workflows/ci.yml)
 ![Go](https://img.shields.io/badge/Go-1.24-00ADD8?logo=go&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
@@ -247,11 +247,11 @@ Measured on the final code (2026-12-18, local Postgres 16.2):
 Go test summary output:
 
 ```
-ok  github.com/auzzybuilds/relayq/internal/api      1.215s  coverage: 84.1% of statements
-ok  github.com/auzzybuilds/relayq/internal/config   1.011s  coverage: 90.9% of statements
-ok  github.com/auzzybuilds/relayq/internal/retry    1.014s  coverage: 95.5% of statements
-ok  github.com/auzzybuilds/relayq/internal/store    4.070s  coverage: 79.6% of statements
-ok  github.com/auzzybuilds/relayq/internal/worker   6.381s  coverage: 79.6% of statements
+ok  github.com/verkstaddev/relayq/internal/api      1.215s  coverage: 84.1% of statements
+ok  github.com/verkstaddev/relayq/internal/config   1.011s  coverage: 90.9% of statements
+ok  github.com/verkstaddev/relayq/internal/retry    1.014s  coverage: 95.5% of statements
+ok  github.com/verkstaddev/relayq/internal/store    4.070s  coverage: 79.6% of statements
+ok  github.com/verkstaddev/relayq/internal/worker   6.381s  coverage: 79.6% of statements
 ```
 
 Frontend: **32 tests in 4 files** (api client, polling/theme/format hooks, components, pages), `tsc --noEmit` clean, Vite production build succeeds. End-to-end: **1 Playwright test passed in 6.2s** locally (`operator flow: enqueue in UI, retry a dead-letter job, cancel a running job`); CI repeats it against the Docker Compose stack.

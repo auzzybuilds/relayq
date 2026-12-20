@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/auzzybuilds/relayq/internal/metrics"
-	"github.com/auzzybuilds/relayq/internal/store"
-	"github.com/auzzybuilds/relayq/internal/testdb"
+	"github.com/verkstaddev/relayq/internal/metrics"
+	"github.com/verkstaddev/relayq/internal/store"
+	"github.com/verkstaddev/relayq/internal/testdb"
 	"github.com/google/uuid"
 )
 

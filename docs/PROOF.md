@@ -35,11 +35,11 @@ Key tests (all in `internal/store/store_test.go` and `internal/worker/runner_tes
 Real command output (`go test -race -count=1 -coverprofile=coverage.out ./...`):
 
 ```
-ok  github.com/auzzybuilds/relayq/internal/api      1.215s  coverage: 84.1% of statements
-ok  github.com/auzzybuilds/relayq/internal/config   1.011s  coverage: 90.9% of statements
-ok  github.com/auzzybuilds/relayq/internal/retry    1.014s  coverage: 95.5% of statements
-ok  github.com/auzzybuilds/relayq/internal/store    4.070s  coverage: 79.6% of statements
-ok  github.com/auzzybuilds/relayq/internal/worker   6.381s  coverage: 79.6% of statements
+ok  github.com/verkstaddev/relayq/internal/api      1.215s  coverage: 84.1% of statements
+ok  github.com/verkstaddev/relayq/internal/config   1.011s  coverage: 90.9% of statements
+ok  github.com/verkstaddev/relayq/internal/retry    1.014s  coverage: 95.5% of statements
+ok  github.com/verkstaddev/relayq/internal/store    4.070s  coverage: 79.6% of statements
+ok  github.com/verkstaddev/relayq/internal/worker   6.381s  coverage: 79.6% of statements
 total: (statements) 62.8%
 ```
 
